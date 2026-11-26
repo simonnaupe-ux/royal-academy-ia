@@ -1,0 +1,319 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Royal Académy IA</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+font-family:Arial,sans-serif;
+background:#090910;
+color:#fff;
+}
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+padding:22px 5%;
+background:#11111e;
+border-bottom:2px solid #e9b949;
+gap:20px;
+}
+.logo{
+color:#ffd65a;
+font-size:25px;
+font-weight:900;
+}
+nav{
+display:flex;
+flex-wrap:wrap;
+gap:18px;
+}
+nav a{
+color:#ddd;
+text-decoration:none;
+font-size:14px;
+}
+nav a:hover{color:#ffd65a}
+.hero{
+text-align:center;
+padding:100px 20px;
+background:radial-gradient(ellipse at top,#402078,#090910 75%);
+}
+.tag{
+color:#ffd65a;
+letter-spacing:3px;
+font-size:13px;
+}
+h1{
+font-size:clamp(38px,7vw,76px);
+margin:20px 0;
+font-weight:900;
+}
+h1 span{color:#ffd65a}
+p{
+color:#b8b8cc;
+line-height:1.7;
+}
+button,.btn{
+display:inline-block;
+padding:14px 24px;
+background:linear-gradient(135deg,#ffe078,#d99a24);
+color:#111;
+border:0;
+border-radius:9px;
+font-weight:bold;
+cursor:pointer;
+text-decoration:none;
+margin-top:20px;
+}
+button:hover,.btn:hover{filter:brightness(1.15)}
+section{
+padding:50px 6%;
+scroll-margin-top:20px;
+}
+h2{
+font-size:28px;
+margin-bottom:20px;
+}
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+gap:20px;
+}
+.card{
+background:#151523;
+border:1px solid #303044;
+border-radius:16px;
+padding:25px;
+transition:.2s;
+}
+.card:hover{
+border-color:#e9b949;
+transform:translateY(-4px);
+}
+.emoji{font-size:38px;margin-bottom:15px}
+h3{margin-bottom:12px}
+input{
+width:100%;
+padding:16px;
+background:#090910;
+border:1px solid #44445e;
+border-radius:8px;
+color:white;
+margin-top:18px;
+}
+.panel{
+background:#151523;
+border:1px solid #303044;
+border-radius:16px;
+padding:30px;
+}
+.upload{
+border:2px dashed #7650b5;
+border-radius:12px;
+padding:35px 15px;
+text-align:center;
+margin-top:20px;
+}
+video{
+width:100%;
+max-height:400px;
+margin-top:20px;
+border-radius:12px;
+}
+.notice{
+color:#b99aef;
+margin-top:15px;
+font-size:14px;
+}
+footer{
+text-align:center;
+padding:35px 20px;
+border-top:1px solid #303044;
+font-size:13px;
+}
+html{scroll-behavior:smooth}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">👑 ROYAL ACADÉMY IA</div>
+<nav>
+<a href="#inicio">Inicio</a>
+<a href="#analisis">Entrenador IA</a>
+<a href="#estadisticas">Estadísticas</a>
+<a href="#jugadas">Mejores jugadas</a>
+<a href="#enciclopedia">Enciclopedia</a>
+<a href="#academia">Academia</a>
+</nav>
+</header>
+
+<div class="hero" id="inicio">
+<div class="tag">FORTNITE · GAMING · INTELIGENCIA ARTIFICIAL</div>
+<h1>JUEGA. APRENDE.<br><span>EVOLUCIONA.</span></h1>
+<p>Tu academia inteligente para mejorar en Fortnite.<br>
+Analiza tus jugadas, descubre tus errores y desarrolla tus habilidades.</p>
+<a class="btn" href="#analisis">COMENZAR ENTRENAMIENTO</a>
+</div>
+
+<section>
+<h2>Tu centro de entrenamiento</h2>
+<div class="grid">
+
+<div class="card">
+<div class="emoji">🤖</div>
+<h3>Entrenador IA</h3>
+<p>Descubre qué puedes mejorar en tus partidas.</p>
+<a class="btn" href="#analisis">Analizar jugada</a>
+</div>
+
+<div class="card">
+<div class="emoji">📊</div>
+<h3>Estadísticas</h3>
+<p>Consulta tu rendimiento y progreso.</p>
+<a class="btn" href="#estadisticas">Buscar jugador</a>
+</div>
+
+<div class="card">
+<div class="emoji">🏆</div>
+<h3>Mejores jugadas</h3>
+<p>Un espacio para los mejores momentos de la comunidad.</p>
+<a class="btn" href="#jugadas">Explorar</a>
+</div>
+
+<div class="card">
+<div class="emoji">📚</div>
+<h3>Enciclopedia</h3>
+<p>Conoce los objetos y las mecánicas del juego.</p>
+<a class="btn" href="#enciclopedia">Ver categorías</a>
+</div>
+
+</div>
+</section>
+
+<section id="analisis">
+<h2>🤖 Entrenador IA</h2>
+<div class="panel">
+<h3>Analiza tu jugada</h3>
+<p>Selecciona un video de Fortnite desde tu dispositivo.</p>
+
+<div class="upload">
+<div class="emoji">🎬</div>
+<h3>Seleccionar video</h3>
+<input type="file" id="clip" accept="video/*">
+</div>
+
+<video id="preview" controls hidden></video>
+
+<button onclick="analizar()">Analizar con IA</button>
+<p class="notice" id="resultado">Módulo de inteligencia artificial en desarrollo.</p>
+</div>
+</section>
+
+<section id="estadisticas">
+<h2>📊 Estadísticas del jugador</h2>
+<div class="panel">
+<h3>Busca tu perfil de Fortnite</h3>
+<input id="nickname" type="text" placeholder="Introduce tu nickname o ID de Epic Games">
+<button onclick="buscar()">Buscar jugador</button>
+<p class="notice" id="stats"></p>
+</div>
+</section>
+
+<section id="jugadas">
+<h2>🏆 Mejores jugadas</h2>
+<div class="panel">
+<h3>Próximamente</h3>
+<p>Clips destacados, jugadas creativas y momentos épicos de nuestra comunidad.</p>
+</div>
+</section>
+
+<section id="enciclopedia">
+<h2>📚 Enciclopedia Fortnite</h2>
+<div class="grid">
+<div class="card">
+<div class="emoji">🎮</div>
+<h3>Armas</h3>
+<p>Características y estadísticas dentro del juego.</p>
+</div>
+<div class="card">
+<div class="emoji">💚</div>
+<h3>Curaciones</h3>
+<p>Objetos de salud y escudo.</p>
+</div>
+<div class="card">
+<div class="emoji">⚡</div>
+<h3>Movilidad</h3>
+<p>Objetos de desplazamiento y movimiento.</p>
+</div>
+<div class="card">
+<div class="emoji">✨</div>
+<h3>Habilidades</h3>
+<p>Objetos especiales y mecánicas de temporada.</p>
+</div>
+</div>
+</section>
+
+<section id="academia">
+<h2>🎓 Academia Royal</h2>
+<div class="grid">
+<div class="card">
+<h3>Construcción</h3>
+<p>Aprende las mecánicas de construcción.</p>
+</div>
+<div class="card">
+<h3>Edición</h3>
+<p>Practica precisión y fluidez.</p>
+</div>
+<div class="card">
+<h3>Movimiento</h3>
+<p>Desarrolla tus habilidades de desplazamiento.</p>
+</div>
+<div class="card">
+<h3>Estrategia</h3>
+<p>Mejora tus decisiones y conocimiento del juego.</p>
+</div>
+</div>
+</section>
+
+<footer>
+<p>👑 Royal Académy IA © 2026</p>
+<p>Proyecto independiente. No afiliado ni patrocinado por Epic Games.</p>
+</footer>
+
+<script>
+let videoURL;
+
+document.getElementById("clip").addEventListener("change",function(){
+const file=this.files[0];
+if(!file)return;
+if(videoURL)URL.revokeObjectURL(videoURL);
+videoURL=URL.createObjectURL(file);
+const video=document.getElementById("preview");
+video.src=videoURL;
+video.hidden=false;
+document.getElementById("resultado").textContent="Video seleccionado. Vista previa local disponible.";
+});
+
+function analizar(){
+const file=document.getElementById("clip").files[0];
+document.getElementById("resultado").textContent=file
+?"Video preparado. El servicio de análisis IA todavía no está conectado."
+:"Primero selecciona un video.";
+}
+
+function buscar(){
+const nombre=document.getElementById("nickname").value.trim();
+document.getElementById("stats").textContent=nombre
+?"Jugador solicitado: "+nombre+". API de estadísticas pendiente de conexión."
+:"Introduce un nickname o ID.";
+}
+</script>
+
+</body>
+</html>
